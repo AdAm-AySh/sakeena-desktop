@@ -1,0 +1,82 @@
+name: Build & Release Sakeena Desktop
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            cmd: npm run dist:win
+            artifact_name: sakeena-windows
+            files: |
+              dist/Sakeena-Setup-*.exe
+              dist/Sakeena-Portable-*.exe
+          - os: ubuntu-latest
+            cmd: npm run dist:linux
+            artifact_name: sakeena-linux
+            files: |
+              dist/Sakeena-*-linux.AppImage
+              dist/Sakeena-*-linux.deb
+          - os: macos-latest
+            cmd: npm run dist:mac
+            artifact_name: sakeena-macos
+            files: |
+              dist/Sakeena-*-mac.dmg
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Electron installers
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: ${{ matrix.cmd }}
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.files }}
+          if-no-files-found: warn
+
+      - name: Publish files to GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Sakeena Desktop ${{ github.ref_name }}
+          body: |
+            ## سَكِينَة — Sakeena Desktop ${{ github.ref_name }}
+
+            تطبيق إسلامي متكامل لسطح المكتب (ويندوز / ماك / لينكس).
+
+            ### التحميل المباشر:
+            - **ويندوز (مثبت):** `Sakeena-Setup-*.exe`
+            - **ويندوز (نسخة محمولة بدون تثبيت):** `Sakeena-Portable-*.exe`
+            - **ماك:** `Sakeena-*-mac.dmg`
+            - **لينكس:** `Sakeena-*-linux.AppImage` أو `Sakeena-*-linux.deb`
+
+            > ملاحظة لويندوز: بما أن النسخة غير موقّعة بشهادة تجارية مدفوعة، قد يظهر تحذير SmartScreen — اضغط **More info** ثم **Run anyway**.
+          files: ${{ matrix.files }}
+          draft: false
+          prerelease: false

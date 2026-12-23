@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سَكِينَة — رفيق المسلم اليومي</title>
+  <meta name="description" content="تطبيق ديني إسلامي متكامل لسطح المكتب: القرآن الكريم بالتفسير والتلاوات، مواقيت الصلاة والأذان، حصن المسلم، السبحة الإلكترونية، الأربعون النووية والقدسية، أسماء الله الحسنى، متتبع العبادات، القبلة، التقويم الهجري وحاسبة الزكاة." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- ═══════════════ Right Sidebar (RTL) ═══════════════ -->
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+      <div class="brand">
+        <img src="./assets/icon.png" alt="شعار سكينة" class="brand-logo" />
+        <div class="brand-text">
+          <h1>سَكِينَة</h1>
+          <p>رفيق المسلم اليومي</p>
+        </div>
+      </div>
+
+      <nav class="nav-scroll">
+        <div class="nav-group">
+          <div class="nav-group-label">الأساسيات</div>
+          <button class="nav-item active" data-view="home" id="nav-home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10"/></svg>
+            <span>الرئيسية</span>
+          </button>
+          <button class="nav-item" data-view="quran" id="nav-quran">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 014.5 3H12v18H4.5A2.5 2.5 0 012 18.5z"/><path d="M22 5.5A2.5 2.5 0 0019.5 3H12v18h7.5a2.5 2.5 0 002.5-2.5z"/></svg>
+            <span>القرآن الكريم</span>
+            <span class="nav-badge">114</span>
+          </button>
+          <button class="nav-item" data-view="prayer" id="nav-prayer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>مواقيت الصلاة والأذان</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">الذكر والسكينة</div>
+          <button class="nav-item" data-view="adhkar" id="nav-adhkar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.2L20 8l-4 4 1 5.6-5-2.8-5 2.8 1-5.6-4-4 5.6-.8z"/></svg>
+            <span>حصن المسلم والأذكار</span>
+          </button>
+          <button class="nav-item" data-view="tasbih" id="nav-tasbih">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="8.5" r="2"/><circle cx="18" cy="15.5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6" cy="15.5" r="2"/><circle cx="6" cy="8.5" r="2"/></svg>
+            <span>السبحة الإلكترونية</span>
+          </button>
+          <button class="nav-item" data-view="hadith" id="nav-hadith">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            <span>النووية والقدسية</span>
+          </button>
+          <button class="nav-item" data-view="names" id="nav-names">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg>
+            <span>أسماء الله الحسنى</span>
+            <span class="nav-badge">99</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">القرب من الله والأدوات</div>
+          <button class="nav-item" data-view="worship" id="nav-worship">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            <span>قربك من الله والمحاسبة</span>
+          </button>
+          <button class="nav-item" data-view="tools" id="nav-tools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>القبلة والتقويم والزكاة</span>
+          </button>
+          <button class="nav-item" data-view="settings" id="nav-settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            <span>الإعدادات والنسخ</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-next-prayer" id="sidebarNextPrayer" title="الانتقال لمواقيت الصلاة">
+          <div>
+            <div style="font-size:0.68rem;color:var(--ink-muted)">الصلاة القادمة</div>
+            <div class="np-name" id="sbNextName">—</div>
+          </div>
+          <div class="np-time" id="sbNextTimer">--:--:--</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══════════════ Main Area ═══════════════ -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="page-heading" id="pageHeading">الرئيسية</span>
+          <div class="date-pill" id="topDatePill">
+            <span class="hijri-dot" id="topHijriDate">—</span>
+            <span>•</span>
+            <span id="topGregDate">—</span>
+          </div>
+        </div>
+
+        <div class="topbar-left">
+          <button class="search-trigger" id="globalSearchBtn" title="بحث شامل في القرآن والأذكار والأحاديث">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>بحث شامل...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <span class="online-indicator" id="netStatusBadge">أونلاين</span>
+          <button class="icon-btn" id="themeToggleBtn" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل المظهر">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-scroll" id="contentScroll">
+        <!-- 1. HOME -->
+        <section class="view-panel active" id="view-home"></section>
+        <!-- 2. QURAN -->
+        <section class="view-panel" id="view-quran"></section>
+        <!-- 3. PRAYER -->
+        <section class="view-panel" id="view-prayer"></section>
+        <!-- 4. ADHKAR -->
+        <section class="view-panel" id="view-adhkar"></section>
+        <!-- 5. TASBIH -->
+        <section class="view-panel" id="view-tasbih"></section>
+        <!-- 6. HADITH -->
+        <section class="view-panel" id="view-hadith"></section>
+        <!-- 7. NAMES OF ALLAH -->
+        <section class="view-panel" id="view-names"></section>
+        <!-- 8. WORSHIP TRACKER & MUHASABA -->
+        <section class="view-panel" id="view-worship"></section>
+        <!-- 9. TOOLS (QIBLA / HIJRI / ZAKAT) -->
+        <section class="view-panel" id="view-tools"></section>
+        <!-- 10. SETTINGS -->
+        <section class="view-panel" id="view-settings"></section>
+      </main>
+    </div>
+
+    <!-- ═══════════════ Persistent Audio Bar ═══════════════ -->
+    <div class="audio-bar" id="audioBar" role="region" aria-label="مشغل القرآن الصوتي">
+      <div class="audio-info">
+        <div class="audio-title" id="audioTitle">—</div>
+        <div class="audio-sub" id="audioSub">—</div>
+      </div>
+      <div class="audio-controls">
+        <button class="icon-btn" id="audioPrevBtn" title="الآية السابقة">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6l-8.5 6L18 18V6zM6 6h2v12H6V6z"/></svg>
+        </button>
+        <button class="play-circle" id="audioPlayPauseBtn" title="تشغيل / إيقاف">
+          <svg id="audioPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <button class="icon-btn" id="audioNextBtn" title="الآية التالية">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6h2v12h-2V6z"/></svg>
+        </button>
+        <button class="btn btn-outline btn-sm" id="audioRepeatBtn" title="تكرار الآية للحفظ">تكرار: لا</button>
+      </div>
+      <div class="flex-row">
+        <select class="select" id="audioReciterSelect" style="width:170px;padding:6px 10px;font-size:0.8rem"></select>
+        <button class="icon-btn" id="audioCloseBtn" title="إغلاق المشغل">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ Generic Modal ═══════════════ -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modalTitle">—</span>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Core Scripts (Instant Offline Startup) -->
+  <script src="./js/prayer-engine.js"></script>
+  <script src="./js/islamic-data.js"></script>
+  <script src="./js/sound.js"></script>
+  <!-- Small offline datasets loaded directly (under 250KB total) -->
+  <script src="./data/adhkar-data.js"></script>
+  <script src="./data/nawawi-data.js"></script>
+  <script src="./data/qudsi-data.js"></script>
+  <script src="./data/names-data.js"></script>
+  <script src="./data/quran-data.js" defer></script>
+  <script src="./data/tafsir-data.js" defer></script>
+  <!-- Main Application Controller -->
+  <script src="./js/app.js"></script>
+  <script src="./js/views-quran.js"></script>
+  <script src="./js/views-prayer-tools.js"></script>
+  <script src="./js/views-spiritual.js"></script>
+</body>
+</html>

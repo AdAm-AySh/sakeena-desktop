@@ -1,0 +1,70 @@
+{
+  "name": "sakeena-desktop",
+  "productName": "سَكِينَة - Sakeena",
+  "version": "1.0.0",
+  "description": "سَكِينَة — تطبيق إسلامي متكامل لسطح المكتب: القرآن الكريم بالتفسير والتلاوات، مواقيت الصلاة والأذان، حصن المسلم، السبحة، الأربعون النووية والقدسية، أسماء الله الحسنى، متتبع العبادات، القبلة، التقويم الهجري وحاسبة الزكاة.",
+  "main": "main.js",
+  "author": "Sakeena Team",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "dist:all": "electron-builder -mwl"
+  },
+  "build": {
+    "appId": "com.sakeena.islamic.desktop",
+    "productName": "Sakeena",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "src/assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Sakeena-Setup-${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sakeena"
+    },
+    "portable": {
+      "artifactName": "Sakeena-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "src/assets/icon.png",
+      "artifactName": "Sakeena-${version}-mac.${ext}",
+      "category": "public.app-category.lifestyle",
+      "target": ["dmg"]
+    },
+    "linux": {
+      "icon": "src/assets/icon.png",
+      "artifactName": "Sakeena-${version}-linux.${ext}",
+      "category": "Utility",
+      "target": ["AppImage", "deb"]
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
